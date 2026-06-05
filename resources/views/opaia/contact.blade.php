@@ -86,7 +86,7 @@
         <div class="our-office">
             <div class="email-office">
                 <p>For press, communications, or interview enquiries:</p>
-                <a>geral@opaia.co.ao</a>
+                <a href="mailto:devfuca@hotmail.com">geral@opaia.co.ao</a>
             </div>
 
             <div class="endereco-office our-values">

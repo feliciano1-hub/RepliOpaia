@@ -214,6 +214,7 @@
             <div id="container-jobs">
                 <div class="sub-form" id="sub-form">
                     <h3>Job 1</h3>
+                    <button type="button" id="btn-delete"><img src="">De</button>
 
                     <div class="fields">
                         <div class="field">
@@ -237,7 +238,7 @@
                     </div>
                     <div class="field">
                         <label for="description-1">Description</label>
-                        <textarea name="description-1" id="descri">
+                        <textarea name="description-1" id="descri" class="descri">
 
                         </textarea>
                     </div>
@@ -268,11 +269,16 @@
     const btn_add = document.getElementById('btn-add');
     let jobs = document.getElementById('jobs');
     let company = document.getElementById('company-1');
+    let btndelete = document.getElementById('btn-delete');
+    let descri = document.getElementById('descri');
     let count = 1;
     jobs.value = count;
     let wk = true;
 
     jobbox.addEventListener('click', addBox);
+    descri.addEventListener('click', function(){
+        this.setSelectionRange(0,0);
+    });
 
 
     // Function AddCompany
@@ -293,12 +299,33 @@
             company.disabled = false;
             wk = true;
             count = jobs.value = 1;
+            // let db = document.querySelector('.sub-form button');
+            // db.style.display = "none";
+
+        }
+    }
+
+    btn_add.addEventListener('click', function() {
+        if(count<2) {
+            let subPrincipal = document.querySelector('.sub-form');
+            let btndel = document.querySelector('.sub-form button');
+            btndel.style.display = "block";
+            btndel.addEventListener('click', function(){
+                subPrincipal.remove();
+                updateJobs();
+            }, false);
         }
 
-    }
-    btn_add.addEventListener('click', function() {
         if (count < 3) {
             let h_3 = document.createElement('h3');
+            let btnDelete = document.createElement('button');
+            let img = document.createElement('img');
+
+            btnDelete.appendChild(img);
+            btnDelete.type = "button";
+
+
+            btnDelete.innerText = "De";
             h_3.textContent = `Job ${++count}`;
             jobs.value = count;
 
@@ -314,13 +341,11 @@
             input_company.name = `company-${count}`;
             input_company.type = "text";
 
-
             divs_1.appendChild(div_1);
             div_1.appendChild(lb_company);
             div_1.appendChild(input_company);
 
             // Start year and End year
-
             let divs_2 = document.createElement('div');
             divs_2.classList.add('fields');
             let div_2 = document.createElement('div');
@@ -343,7 +368,6 @@
             input_endyear.type = "number";
             input_endyear.placeholder = "Leave blank if current";
 
-
             div_2.appendChild(lb_startyear);
             div_2.appendChild(input_startyear);
             divs_2.appendChild(div_2);
@@ -353,13 +377,16 @@
             divs_2.appendChild(div_3);
 
             // Description
-
             let div_4 = document.createElement('div');
             div_4.classList.add('field');
 
             let lb_description = document.createElement('label');
             lb_description.htmlFor = `description-${count}`;
             let textarea_description = document.createElement('textarea');
+            textarea_description.addEventListener('click', function(){
+                this.setSelectionRange(0,0);
+            }, false);
+            textarea_description.classList.add('descri');
             textarea_description.name = `description-${count}`;
 
             div_4.appendChild(lb_description);
@@ -368,17 +395,52 @@
             let sub_form = document.createElement('div');
             sub_form.classList.add('sub-form');
 
+
             sub_form.appendChild(h_3);
+            sub_form.appendChild(btnDelete);
             sub_form.appendChild(divs_1);
-            sub_form.appendChild(divs_2);
+            sub_form.appendChild(divs_2); 
             sub_form.appendChild(div_4);
 
+            btnDelete.addEventListener('click', function(){
+                sub_form.remove();
+                updateJobs();
+            }, false);
+
             containerJobs.appendChild(sub_form);
-        }else{
+        } else {
             alert('Só pode adicionar 3 experiencia de trabalho');
         }
-
+       
     }, false);
+
+    // Actualiza o Subformulario
+function updateJobs(){
+    let h_3 = document.querySelectorAll('.sub-form h3');
+     count = h_3.length;
+     jobs.value = count;
+
+
+    for(let i = 0; i<h_3.length; i++){
+       h_3[i].textContent = `Job ${i+1}`;
+    }
+
+    if(h_3.length==1){
+        let btndesabled = document.querySelector('.sub-form button');
+        btndesabled.style.display = "none";
+        console.log(count);
+    }
+}
+
+    // Remove subformulario
+// function removeJobs(pos){
+//     containerJobs.children[1].remove();
+//     count--;
+
+//     if(count==1) btndelete.style.display = "none";  
+//     updateJobs();
+// }
+
 
     const email = document.getElementById('email');
     const mobile = document.getElementById('phone');
@@ -411,7 +473,7 @@
                         emptyFields();
                         fecha(1);
                     } else {
-                        console.log('Resposta: ', data);
+                        console.log('Resposta: ', data.status);
                     }
 
                 }).catch(err => console.log("Errs:", err));

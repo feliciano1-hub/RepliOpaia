@@ -1062,7 +1062,7 @@ footer a:hover {
     background: rgba(0, 0, 0, 0.603);
     align-content: center;
     justify-items: center;
-    visibility: hidden;
+    visibility: visible;
 }
 
 .job-modal {
@@ -1153,7 +1153,7 @@ footer a:hover {
 
 
 .form-modal {
-    display: none;
+    display: flex;
     padding-right: 3px;
 }
 
@@ -1162,7 +1162,6 @@ footer a:hover {
     padding-right: 20px;
     padding-left: 2px;
     position: relative;
-
 }
 
 /* Largura da scrollbar */
@@ -1186,23 +1185,20 @@ footer a:hover {
 .form-modal form::-webkit-scrollbar-thumb:hover {
     background: #c85811;
 }
-/* 
-.form-modal form::-webkit-scrollbar-button{
-    display: block;
-    height: 15px;
-    background-color: transparent;
+
+.form-modal form::-webkit-scrollbar-button {
+    height: 5px;
 }
 
-.form-modal form::-webkit-scrollbar-button:vertical:decrement{
-    background: linear-gradient(135deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat,
-        linear-gradient(225deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat;
+.form-modal form::-webkit-scrollbar-button:vertical:increment {
+    background: linear-gradient(45deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat,
+                linear-gradient(315deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat;
 }
 
 .form-modal form::-webkit-scrollbar-button:vertical:decrement {
-    background:
-        linear-gradient(45deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat,
-        linear-gradient(315deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat;
-} */
+    background: linear-gradient(225deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat,
+                linear-gradient(135deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat;
+}
 
 .form-modal .icon-close {
     right: 20px;
@@ -1216,7 +1212,7 @@ footer a:hover {
     margin-bottom: 40px;
 }
 
-#jobs{
+#jobs {
     display: none;
 }
 
@@ -1244,6 +1240,15 @@ footer a:hover {
 }
 
 .fields .field input:focus {
+    outline: solid 2px #e56114af;
+    border: none;
+}
+
+.sub-form .descri {
+    height: 100px;
+}
+
+.descri:focus {
     outline: solid 2px #e56114af;
     border: none;
 }
@@ -1357,11 +1362,23 @@ footer a:hover {
     border: solid 0.5px #7776766e;
     border-radius: 10px;
     color: whitesmoke;
+    position: relative;
 }
 
 .sub-form h3 {
     color: gray;
     margin-bottom: 10px;
+    font-size: small;
+}
+
+.sub-form button {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+}
+
+#btn-delete {
+    display: none;
 }
 
 .btn-form {
@@ -2042,7 +2059,7 @@ footer a:hover {
     .nav-bar .nav-link a {
         font-size: 15px;
 
-        
+
     }
 
     .nav-bar ul li .line-1 {
