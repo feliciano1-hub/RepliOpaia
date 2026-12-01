@@ -20,7 +20,7 @@
 </section>
 
 <section class="fert-overView container">
-    <div class="over-view">
+    <div class="over-view over-sticky">
         <div class="line"></div>
         <h1>Overview</h1>
     </div>

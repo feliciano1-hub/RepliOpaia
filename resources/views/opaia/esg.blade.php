@@ -144,4 +144,13 @@
     </div>
 </div>
 
+<script>
+    window.onload = function(){
+        const esgBox = document.getElementsByClassName('box-esg-content');
+        for(let i = 0; i<esgBox.length; i++){
+            esgBox[i].classList.add('active');
+        }
+    } 
+</script>
+
 @endsection

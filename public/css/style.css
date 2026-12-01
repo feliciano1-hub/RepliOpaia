@@ -667,9 +667,6 @@ footer a:hover {
     font-weight: 500;
 }
 
-/* .opaia-area:hover {} */
-
-
 /* About Opaia */
 
 .about-opaia {
@@ -1447,6 +1444,17 @@ footer a:hover {
     justify-content: center;
     padding: 0px 30px;
     color: whitesmoke;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(2px);
+    transition: opacity ease-in-out 0.1s, visibility ease-in-out 0.1s;
+}
+
+.box-esg-content.active{
+    visibility: visible;
+    transform: translateY(0px);
+    opacity: 1;
+    transition: transform ease-out 0.1s;
 }
 
 .box-esg .box-esg-content:hover {
@@ -1729,6 +1737,12 @@ footer a:hover {
     flex-direction: column;
     gap: 15px;
     color: whitesmoke;
+}
+
+.over-sticky{
+    position: sticky;
+    top:130px;
+    height: 150px;
 }
 
 .over-view .line {
