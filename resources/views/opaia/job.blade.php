@@ -48,7 +48,7 @@
                     <p>We are committed to the long-term growth of our workforce.</p>
 
                     <ul>
-                        <a>Opaia Group supports:</a>
+                        <p>Opaia Group supports:</p>
                         <li>· Technical and vocational training</li>
                         <li>· Skills development programmes</li>
                         <li>· Leadership and management development</li>
@@ -72,7 +72,7 @@
                 <div class="line"></div>
                 <div class="box-position outli">
                     <h4>A OPAIA esta a recrutar profissionais para reforçar a nossa equipa.</h4>
-                    <div class="box-links"><a href="#" onclick="modals()">ON-SITE</a><a href="#" onclick="modals()">REMOTE</a><a href="#" onclick="modals()">HYBRID</a></div>
+                    <div class="box-links"><a onclick="modals()">ON-SITE</a><a onclick="modals()">REMOTE</a><a onclick="modals()">HYBRID</a></div>
                 </div>
             </div>
         </div>
@@ -82,10 +82,10 @@
 <!-- Modal -->
 <div class="modal">
     <div class="job-modal">
-        <div class="icon-close" onclick="fecha()"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
+        <div class="icon-close" onclick="fecha(0)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
         <div class="box-position">
             <h4>A OPAIA esta a recrutar profissionais para reforçar a nossa equipa.</h4>
-            <div class="box-links"><a href="#" >ON-SITE</a><a href="#" >REMOTE</a><a href="#" >HYBRID</a></div>
+            <div class="box-links"><a href="#">ON-SITE</a><a href="#">REMOTE</a><a href="#">HYBRID</a></div>
         </div>
         <div class="vagas">
             <ul>
@@ -124,8 +124,130 @@
         </div>
 
         <div class="btn-app">
-            <a href="">Apply</a>
+            <a onclick="openaply()">Apply</a>
         </div>
+    </div>
+
+    <div class="form-modal job-modal">
+        <form>
+            <div class="icon-close" onclick="fecha(1)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
+            <div class="form-title">
+                <h4>Application</h4>
+                <p>A OPAIA esta a recrutar profissionais para refirçar a nossa equipa.</p>
+            </div>
+            <div class="fields">
+                <div class="field">
+                    <label for="first-name">First name *</label>
+                    <input type="text" name="first-name">
+                </div>
+
+                <div class="field">
+                    <label for="last-name">Last name *</label>
+                    <input type="text" name="last-name">
+                </div>
+            </div>
+            <div class="fields">
+                <div class="field">
+                    <label for="year-birth">Year of birth *</label>
+                    <input type="number" name="year-birth" min="1930" max="2008">
+                </div>
+
+                <div class="field">
+                    <label for="nationality">Nationality *</label>
+                    <input type="text" name="nationality">
+                </div>
+            </div>
+
+            <div class="fields">
+                <div class="field">
+                    <label for="residence">Country of residence *</label>
+                    <input type="text" name="residence">
+                </div>
+
+                <div class="field field-select">
+                    <label for="education">Education *</label>
+                    <select>
+                        <option>Teste</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="fields">
+                <div class="field">
+                    <label for="email">Email *</label>
+                    <input type="email" name="email">
+                </div>
+
+                <div class="field">
+                    <label for="last-name">Mobile phone *</label>
+                    <input type="text" name="last-name">
+                </div>
+            </div>
+
+            <div class="fields">
+                <div class="field">
+                    <label for="first-name">Course/Degree</label>
+                    <input type="text" name="first-name">
+                </div>
+            </div>
+            <div class="checkbox">
+                <div class="license">
+                    <input type="checkbox" name="licensebox" id="licensebox"><label for="licensebox">Driving license</label>
+                </div>
+                <div class="license">
+                    <input type="checkbox" name="jobbox" id="jobbox"> <label for="jobbox">First job</label>
+                </div>
+            </div>
+
+            <div class="work">
+                <h3>Work experience</h3>
+                <button><span>+</span> Add</button>
+            </div>
+
+            <div class="sub-form">
+                <h3>Job 1</h3>
+                <div class="fields">
+                    <div class="field">
+                        <label for="company">Company</label>
+                        <input type="text" name="company">
+                    </div>
+                </div>
+
+                <div class="fields">
+                    <div class="field">
+                        <label for="start-year">Start year</label>
+                        <input type="number" name="start-year">
+                    </div>
+
+                    <div class="field">
+                        <label for="end-year">End year</label>
+                        <input type="number" name="end-year" placeholder="Leave blank if current">
+                    </div>
+
+
+                </div>
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea name="description">
+
+                        </textarea>
+                </div>
+
+            </div>
+
+            <div class="btn-form">
+                <div class="checkbox">
+                    <div class="license">
+                        <input type="checkbox" id="terms">
+                        <label for="terms">By submitting you agree that OPAIA Group stores your data for internal use for recruitment purposes.</label>
+                    </div>
+                </div>
+                <div class="btns-form">
+                    <button id="btn-cancel">Cancel</button>
+                    <button id="btn-submit">Submit</button>
+                </div>
+            </div>
+        </form>
     </div>
 </div>
 

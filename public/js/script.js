@@ -57,7 +57,6 @@ function mostraSlide() {
 
         index_anterior = index;
     }, 50);
-
 }
 
 function avancar() {
@@ -66,7 +65,6 @@ function avancar() {
     if (index > 3) {
         index = 0;
     }
-
     mostraSlide();
 }
 
@@ -76,11 +74,8 @@ function voltar() {
     if (index < 0) {
         index = 3;
     }
-
     mostraSlide();
 }
-
-
 
 // Btn-Lang
 
@@ -130,8 +125,6 @@ if (btnPlay != null) {
     }, false);
 }
 
-
-
 // Fertilizer
 
 let icon_back = document.getElementById('icon-back');
@@ -152,8 +145,10 @@ if (icon_back != null) {
 // Modal
 
 let modal = document.querySelector('.modal');
-let icon_close = document.querySelector('.icon-close');
+let icon_close = document.getElementsByClassName('icon-close');
 let body = document.querySelector('body');
+let job_modal = document.querySelector('.job-modal');
+let form_modal = document.querySelector('.form-modal');
 
 
 // Modal ESG
@@ -165,28 +160,49 @@ for (let i = 0; i < box_esg_content.length; i++) {
     box_esg_content[i].addEventListener('click', function () {
         modals();
         modal_esg[i].style.display = "flex";
-        
+
     }, false);
 }
 
 
-function fecha() {
-    console.log('aqui');
-    icon_close.classList.add('active');
+function fecha(p) {
+    icon_close[p].classList.add('active');
     setTimeout(function () {
         modal.style.visibility = 'hidden';
         body.classList.remove('open-modal');
+
+        if (job_modal != null) {
+            job_modal.style.display = "none";
+            form_modal.style.display = "none";
+        }else{
+            modal_esg[p].style.display = "none";
+        }
+
     }, 200);
-    console.log('teste');
 }
 
-function fechar(p) {
-    fecha();
-    modal_esg[p].style.display = "none";
-}
+// function fechar(p) {
+//     fecha(p);
+    
+// }
 
 function modals() {
+    for (let i = 0; i < icon_close.length; i++) {
+        icon_close[i].classList.remove('active');
+    }
     modal.style.visibility = "visible";
-    icon_close.classList.remove('active');
     body.classList.add('open-modal');
+
+    if (job_modal != null) job_modal.style.display = "flex";
+
+
+    // icon_close[0].classList.remove('active');
+    // icon_close[1].classList.remove('active');
+
+
+}
+
+function openaply() {
+    job_modal.style.display = "none";
+    form_modal.style.display = "flex";
 }

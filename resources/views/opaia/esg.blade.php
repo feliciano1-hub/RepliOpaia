@@ -119,7 +119,7 @@
 <!-- Modal -->
 <div class="modal">
     <div class="modal-esg">
-        <div class="icon-close" onclick="fechar(0)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
+        <div class="icon-close" onclick="fecha(0)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
         <div>
             <div class="icon-endereco"><img src="{{asset('img/icon/icons8_leaf_48px.png')}}" alt="icon" width="30"></div>
             <h2>Environment</h2>
@@ -127,7 +127,7 @@
         <p>Reducing our footprint through cleaner operations, responsible resource use and sustainable supply chains.</p>
     </div>
     <div class="modal-esg">
-        <div class="icon-close" onclick="fechar(1)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
+        <div class="icon-close" onclick="fecha(1)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
         <div>
             <div class="icon-endereco"><img src="{{asset('img/icon/icons8-users-96 (1).png')}}" alt="icon" width="30"></div>
             <h2>Social</h2>
@@ -135,7 +135,7 @@
         <p>Investing in people and communities — from safe workplaces to education and local development.</p>
     </div>
     <div class="modal-esg">
-        <div class="icon-close" onclick="fechar(2)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
+        <div class="icon-close" onclick="fecha(2)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
         <div>
             <div class="icon-endereco"><img src="{{asset('img/icon/icons8_tick_box_52px.png')}}" alt="icon" width="30"></div>
             <h2>Governance</h2>
