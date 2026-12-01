@@ -1,3 +1,9 @@
+:root{
+    --text-white: #fffc;
+}
+
+
+
 * {
     margin: 0px;
     padding: 0px;
@@ -13,6 +19,10 @@ body a {
     text-decoration: none;
 }
 
+body p{
+    color: var(--text-white);
+}
+
 body.open-modal {
     overflow: hidden;
 }
@@ -23,8 +33,8 @@ body.open-modal {
     padding: 0px 20px;
 }
 
-.gradient-radial{
-    background: radial-gradient(at top, #cc52074b 20%, transparent);
+.gradient-radial {
+    background: radial-gradient(at top, #cc52073b 15%, transparent, transparent);
 }
 
 .bar {
@@ -136,7 +146,7 @@ body.open-modal {
     cursor: default;
 }
 
-.langs a:hover{
+.langs a:hover {
     background: #322a32ff;
 }
 
@@ -664,12 +674,12 @@ footer a:hover {
 
 .about-opaia {
     background: #03122bff;
-    color: rgb(218, 213, 213);
+    color: whitesmoke
 }
 
 .about-opaia h1,
 .about-opaia h3 {
-    color: white;
+    color: whitesmoke;
 }
 
 .about-opaia p {
@@ -710,10 +720,6 @@ footer a:hover {
 .box-grid p {
     font-size: 20px;
 }
-
-/* .content-section div {
-    align-content: center;
-} */
 
 .content-section .slides {
     position: relative;
@@ -910,10 +916,6 @@ footer a:hover {
     align-content: end;
 }
 
-.business-units .section-1 p {
-    color: #f5eee3ff;
-}
-
 .grid-box {
     margin-top: 100px;
     display: grid;
@@ -958,16 +960,13 @@ footer a:hover {
     z-index: 2;
     justify-content: center;
     padding: 0px 25px;
-    color: white;
     display: flex;
     flex-direction: column;
     gap: 15px 0px;
-
 }
 
 .grid-content p {
     font-size: small;
-    color: #f5eee3ff;
 }
 
 .grid-content a {
@@ -988,10 +987,6 @@ footer a:hover {
     height: 300px;
     align-content: end;
     margin-bottom: 150px;
-}
-
-.job p {
-    color: #f5eee3ff;
 }
 
 
@@ -1020,7 +1015,7 @@ footer a:hover {
 
 .job-content ul li {
     line-height: 20px;
-    color: #f5eee3ff;
+    color: var(--text-white);
 }
 
 .box-position {
@@ -1042,6 +1037,10 @@ footer a:hover {
 
 .box-position h4 {
     font-size: 22px;
+}
+
+.box-links a{
+    cursor: pointer;
 }
 
 .box-position a {
@@ -1077,10 +1076,11 @@ footer a:hover {
     border: solid 0.1px #77767646;
     position: relative;
     padding: 20px;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 30px;
 }
+
 
 
 .icon-close {
@@ -1154,6 +1154,241 @@ footer a:hover {
     transition: background ease-in 0.2s;
 }
 
+
+.form-modal {
+    display: none;
+    height: 840px;
+    padding-right: 3px;
+}
+
+.form-modal form {
+    overflow: auto;
+    padding-right: 20px;
+    padding-left: 2px ;
+    position: relative;
+   
+}
+
+/* Largura da scrollbar */
+.form-modal form::-webkit-scrollbar {
+    width: 8px;
+    height: 10px;
+}
+
+/* Fundo da scrollbar */
+.form-modal form::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Indicador de rolagem */
+.form-modal form::-webkit-scrollbar-thumb {
+    background: #e56114;
+    border-radius: 10px;
+}
+
+/* Quando o cursor passa sobre o indicador */
+.form-modal form::-webkit-scrollbar-thumb:hover {
+    background: #c85811;
+}
+
+.form-modal .icon-close {
+    right: 20px;
+}
+
+.form-title {
+    color: whitesmoke;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 40px;
+}
+
+.form-title h4 {
+    font-size: 25px;
+}
+
+.form-title p {
+    font-size: 14px;
+}
+
+.fields {
+    display: flex;
+    gap: 15px;
+    color: whitesmoke;
+}
+
+.fields .field {
+    width: 100%;
+}
+
+.fields .field input {
+    height: 35px;
+    background: transparent;
+}
+
+.fields .field input:focus {
+    outline: solid 2px #e56114af;
+    border: none;
+}
+
+.field-select{
+    position: relative;
+}
+
+.fields .field select {
+    height: 35px;
+    border: solid 0.5px #7776766e;
+    border-radius: 5px;
+    outline: none;
+    color: whitesmoke;
+    background: transparent;
+    padding: 0px 10px;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.field-select::after{
+    content: "▼";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    color: white;
+    pointer-events: none;
+    font-size: 10px;
+}
+
+.fields .field select:focus{
+    outline: solid 2px #e56114af;
+    border: none;
+}
+
+.checkbox {
+    color: whitesmoke;
+    font-size: 14px;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.license{
+    display: flex;
+    gap: 5px;
+}
+
+.license label{
+    cursor: pointer;
+}
+
+.checkbox input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border: solid 1px #e05a06;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.checkbox input:checked{
+    background-color: #ffffff;
+    border: solid 2px #e05a06;
+    background-image: url("/img/icon/icons8_checkmark_52px.png");
+    background-size: contain;
+}
+
+.work {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.work h3 {
+    font-size: 20px;
+    color: white;
+}
+
+.work button {
+    padding: 5px 16px;
+
+    border-radius: 7px;
+    border: solid 0.5px #7776766e;
+    background: transparent;
+    color: whitesmoke;
+    font-size: 14px;
+}
+
+.work button span {
+    font-size: 20px;
+}
+
+.work button:hover {
+    background-color: #c85811;
+}
+
+.sub-form {
+    margin-top: 15px;
+    padding: 15px;
+    border: solid 0.5px #7776766e;
+    border-radius: 10px;
+    color: whitesmoke;
+}
+
+.sub-form h3 {
+    color: gray;
+    margin-bottom: 10px;
+}
+
+.btn-form{
+    border-top: solid 0.5px #7776766e;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 8px;
+}
+
+.btn-form .license label{
+    font-size: 12px;
+    color: whitesmoke;
+}
+
+.btn-form .license input{
+    width: 19px;
+}
+
+.btns-form{
+    display: flex;
+    gap: 0px 15px;
+}
+
+.btns-form button{
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+#btn-cancel{
+    background: transparent;
+    border: solid 0.5px #7776766e;
+    color: #f5f5f5d5;
+    outline: none;
+}
+
+#btn-cancel:hover{
+    background: #e56114;
+}
+
+#btn-submit{
+    background: #e56114;
+    color: #f5f5f5d5;
+    border: none;
+}
+
+#btn-submit:hover{
+    background: #c85811;
+
+}
+
+
 .modal-esg {
     position: relative;
     width: 650px;
@@ -1180,17 +1415,13 @@ footer a:hover {
 
 
 /* ESG */
-.esg {
-    color: white;
+.esg{
+    color: whitesmoke;
 }
 
 .esg .section-1 {
     height: 300px;
     align-content: end;
-}
-
-.esg p {
-    color: #f5eee3ff;
 }
 
 .esg .about-company {
@@ -1235,7 +1466,6 @@ footer a:hover {
 
 .box-esg-content p {
     font-size: small;
-    color: #f5eee3ff;
 }
 
 .esg .job-content .about-company {
@@ -1263,10 +1493,6 @@ footer a:hover {
     margin: 0px auto;
 }
 
-.media-news p {
-    color: #f5eee3ff;
-}
-
 /* Contact */
 
 .contact {
@@ -1276,7 +1502,7 @@ footer a:hover {
 }
 
 .contact h4 {
-    color: white;
+    color: whitesmoke;
 
 }
 
@@ -1343,7 +1569,8 @@ footer a:hover {
     border-radius: 5px;
     outline: none;
     color: #f5eee3ff;
-    padding-left: 10px;
+    padding: 0px 10px;
+
 }
 
 .field textarea {
