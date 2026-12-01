@@ -198,11 +198,11 @@ function modals() {
 
     // icon_close[0].classList.remove('active');
     // icon_close[1].classList.remove('active');
-
-
 }
 
 function openaply() {
     job_modal.style.display = "none";
     form_modal.style.display = "flex";
 }
+
+
