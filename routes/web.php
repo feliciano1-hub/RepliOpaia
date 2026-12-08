@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ContactControllers;
+use App\Http\Controllers\JobControllers;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -101,3 +103,7 @@ Route::group(['prefix' => 'business'], function () {
         return view('opaia.business.finance', compact('h', 'ab', 'b', 'j', 'e', 'c', 'm', 'title'));
     })->name('business.finance');
 });
+
+
+Route::POST('/candidatura', [ContactControllers::class, 'apply']);
+Route::POST('/message', [ContactControllers::class, 'send']);

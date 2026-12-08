@@ -45,7 +45,7 @@
             </div>
 
             <div class="formulario">
-                <form>
+                <form id="form-contact">
                     <h4>Contact Form</h4>
                     <div class="field">
                         <label for="name">Full name</label>
@@ -69,7 +69,7 @@
 
                     <div class="field">
                         <label for="message">Message</label>
-                        <textarea name="message" >
+                        <textarea name="message">
 
                         </textarea>
                     </div>
@@ -91,8 +91,8 @@
                 <p>Dubai</p>
                 <p>Opaia Group Holding Limited DIFC</p>
                 <p>Dubai International Financial Centre<br>
-                Dubai<br>
-                United Arab Emirates</p><br><br>
+                    Dubai<br>
+                    United Arab Emirates</p><br><br>
                 <p>Phone: (+971) 58 286 5827</p>
                 <!-- <h3>Join Our Team</h3>
                     <div class="line"></div>
@@ -104,8 +104,28 @@
             </div>
         </div>
     </div>
-
-
 </section>
+
+<script>
+    const form_contact = document.getElementById('form-contact');
+
+    form_contact.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        let dados = Object.fromEntries(new FormData(form_contact));
+
+        const resposta = fetch("http://localhost:8000/message", {
+                method: "POST",
+                headers: {
+                    "Content-type": "application/json",
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify(dados)
+            }).then(response => response.text())
+            .then(data => {
+                console.log("Resposta: ", data);
+
+            }).catch(err => console.log("Errs:", err));
+    }, false);
+</script>
 
 @endsection

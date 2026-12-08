@@ -1,4 +1,4 @@
-:root{
+:root {
     --text-white: #fffc;
 }
 
@@ -19,7 +19,7 @@ body a {
     text-decoration: none;
 }
 
-body p{
+body p {
     color: var(--text-white);
 }
 
@@ -1036,7 +1036,7 @@ footer a:hover {
     font-size: 22px;
 }
 
-.box-links a{
+.box-links a {
     cursor: pointer;
 }
 
@@ -1161,9 +1161,9 @@ footer a:hover {
 .form-modal form {
     overflow: auto;
     padding-right: 20px;
-    padding-left: 2px ;
+    padding-left: 2px;
     position: relative;
-   
+
 }
 
 /* Largura da scrollbar */
@@ -1228,7 +1228,7 @@ footer a:hover {
     border: none;
 }
 
-.field-select{
+.field-select {
     position: relative;
 }
 
@@ -1244,7 +1244,7 @@ footer a:hover {
     -webkit-appearance: none;
 }
 
-.field-select::after{
+.field-select::after {
     content: "▼";
     position: absolute;
     right: 10px;
@@ -1254,7 +1254,7 @@ footer a:hover {
     font-size: 10px;
 }
 
-.fields .field select:focus{
+.fields .field select:focus {
     outline: solid 2px #e56114af;
     border: none;
 }
@@ -1268,12 +1268,12 @@ footer a:hover {
     gap: 10px
 }
 
-.license{
+.license {
     display: flex;
     gap: 5px;
 }
 
-.license label{
+.license label {
     cursor: pointer;
 }
 
@@ -1286,7 +1286,7 @@ footer a:hover {
     cursor: pointer;
 }
 
-.checkbox input:checked{
+.checkbox input:checked {
     background-color: #ffffff;
     border: solid 2px #e05a06;
     background-image: url("/img/icon/icons8_checkmark_52px.png");
@@ -1335,7 +1335,7 @@ footer a:hover {
     margin-bottom: 10px;
 }
 
-.btn-form{
+.btn-form {
     border-top: solid 0.5px #7776766e;
     margin-top: 15px;
     display: flex;
@@ -1343,44 +1343,44 @@ footer a:hover {
     padding-top: 8px;
 }
 
-.btn-form .license label{
+.btn-form .license label {
     font-size: 12px;
     color: whitesmoke;
 }
 
-.btn-form .license input{
+.btn-form .license input {
     width: 19px;
 }
 
-.btns-form{
+.btns-form {
     display: flex;
     gap: 0px 15px;
 }
 
-.btns-form button{
+.btns-form button {
     padding: 9px 15px;
     border-radius: 6px;
     font-weight: 700;
 }
 
-#btn-cancel{
+#btn-cancel {
     background: transparent;
     border: solid 0.5px #7776766e;
     color: #f5f5f5d5;
     outline: none;
 }
 
-#btn-cancel:hover{
+#btn-cancel:hover {
     background: #e56114;
 }
 
-#btn-submit{
+#btn-submit {
     background: #e56114;
     color: #f5f5f5d5;
     border: none;
 }
 
-#btn-submit:hover{
+#btn-submit:hover {
     background: #c85811;
 
 }
@@ -1412,7 +1412,7 @@ footer a:hover {
 
 
 /* ESG */
-.esg{
+.esg {
     color: whitesmoke;
 }
 
@@ -1450,7 +1450,7 @@ footer a:hover {
     transition: opacity ease-in-out 0.1s, visibility ease-in-out 0.1s;
 }
 
-.box-esg-content.active{
+.box-esg-content.active {
     visibility: visible;
     transform: translateY(0px);
     opacity: 1;
@@ -1739,9 +1739,9 @@ footer a:hover {
     color: whitesmoke;
 }
 
-.over-sticky{
+.over-sticky {
     position: sticky;
-    top:130px;
+    top: 130px;
     height: 150px;
 }
 
@@ -1766,6 +1766,7 @@ footer a:hover {
     grid-template-columns: repeat(3, minmax(100px, 1fr));
     gap: 0px 10px;
     cursor: default;
+
 }
 
 .over-box div {
@@ -2098,6 +2099,13 @@ footer a:hover {
         flex-direction: column;
         gap: 40px 0px;
         padding: 70px 25px;
+    }
+
+    .about-plus.a-3 {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(150px, auto));
+        gap: 20px 20px;
+        padding-bottom: 50px;
     }
 }
 

@@ -129,7 +129,9 @@
     </div>
 
     <div class="form-modal job-modal">
-        <form>
+        <form id="form-app">
+            @csrf
+
             <div class="icon-close" onclick="fecha(1)"><img src="{{asset('img/icon/icons8-close.svg')}}" width="20"></div>
             <div class="form-title">
                 <h4>Application</h4>
@@ -166,7 +168,7 @@
 
                 <div class="field field-select">
                     <label for="education">Education *</label>
-                    <select>
+                    <select name="education">
                         <option>Teste</option>
                     </select>
                 </div>
@@ -179,15 +181,15 @@
                 </div>
 
                 <div class="field">
-                    <label for="last-name">Mobile phone *</label>
-                    <input type="text" name="last-name">
+                    <label for="mobile-phone">Mobile phone *</label>
+                    <input type="text" name="mobile-phone">
                 </div>
             </div>
 
             <div class="fields">
                 <div class="field">
-                    <label for="first-name">Course/Degree</label>
-                    <input type="text" name="first-name">
+                    <label for="degree">Course/Degree</label>
+                    <input type="text" name="degree">
                 </div>
             </div>
             <div class="checkbox">
@@ -201,44 +203,45 @@
 
             <div class="work">
                 <h3>Work experience</h3>
-                <button><span>+</span> Add</button>
+                <button id="btn-add"><span>+</span> Add</button>
+                <input type="number" name="count" hidden id="jobs">
             </div>
 
-            <div class="sub-form">
+            <div class="sub-form" id="sub-form">
                 <h3>Job 1</h3>
-                <div class="fields">
-                    <div class="field">
-                        <label for="company">Company</label>
-                        <input type="text" name="company">
-                    </div>
-                </div>
-
-                <div class="fields">
-                    <div class="field">
-                        <label for="start-year">Start year</label>
-                        <input type="number" name="start-year">
+              
+                    <div class="fields">
+                        <div class="field">
+                            <label for="company-1">Company</label>
+                            <input type="text" name="company-1">
+                        </div>
                     </div>
 
-                    <div class="field">
-                        <label for="end-year">End year</label>
-                        <input type="number" name="end-year" placeholder="Leave blank if current">
+                    <div class="fields">
+                        <div class="field">
+                            <label for="start-year-1">Start year</label>
+                            <input type="number" name="start-year-1">
+                        </div>
+
+                        <div class="field">
+                            <label for="end-year-1">End year</label>
+                            <input type="number" name="end-year-1" placeholder="Leave blank if current">
+                        </div>
+
+
                     </div>
-
-
-                </div>
-                <div class="field">
-                    <label for="description">Description</label>
-                    <textarea name="description">
+                    <div class="field">
+                        <label for="description-1">Description</label>
+                        <textarea name="description-1">
 
                         </textarea>
-                </div>
-
+                    </div>
             </div>
 
             <div class="btn-form">
                 <div class="checkbox">
                     <div class="license">
-                        <input type="checkbox" id="terms">
+                        <input type="checkbox" id="terms" name="terms">
                         <label for="terms">By submitting you agree that OPAIA Group stores your data for internal use for recruitment purposes.</label>
                     </div>
                 </div>
@@ -250,5 +253,111 @@
         </form>
     </div>
 </div>
+
+<!-- Enviar candidatura -->
+<script>
+    const btn_add = document.getElementById('btn-add');
+    let sub_form = document.getElementById('sub-form');
+    let jobs = document.getElementById('jobs');
+    let count = 1;
+
+    btn_add.addEventListener('click', function() {
+        let h_3 = document.createElement('h3');
+        h_3.textContent = `Job ${++count}`;
+        jobs.value = count;
+
+        let divs_1 = document.createElement('div');
+        divs_1.classList.add('fields');
+        let div_1 = document.createElement('div');
+        div_1.classList.add('field');
+
+        let lb_company = document.createElement('label');
+        let input_company = document.createElement('input');
+        lb_company.htmlFor = `company-${count}`;
+        lb_company.textContent = "Company";
+        input_company.name = `company-${count}`;
+        input_company.type = "text";
+
+
+        divs_1.appendChild(div_1);
+        div_1.appendChild(lb_company);
+        div_1.appendChild(input_company);
+
+        // Start year and End year
+
+        let divs_2 = document.createElement('div');
+        divs_2.classList.add('fields');
+        let div_2 = document.createElement('div');
+        div_2.classList.add('field');
+        let div_3 = document.createElement('div');
+        div_3.classList.add('field');
+
+        let lb_startyear = document.createElement('label');
+        let input_startyear = document.createElement('input');
+        lb_startyear.htmlFor = `start-year-${count}`;
+        lb_startyear.textContent = "Start year";
+        input_startyear.name = `start-year-${count}`;
+        input_startyear.type = "number";
+
+        let lb_endyear = document.createElement('label');
+        let input_endyear = document.createElement('input');
+        lb_endyear.htmlFor = `end-year-${count}`;
+        lb_endyear.textContent = "End year";
+        input_endyear.name = `end-year-${count}`;
+        input_endyear.type = "number";
+        input_endyear.placeholder = "Leave blank if current";
+
+
+        div_2.appendChild(lb_startyear);
+        div_2.appendChild(input_startyear);
+        divs_2.appendChild(div_2);
+
+        div_3.appendChild(lb_endyear);
+        div_3.appendChild(input_endyear);
+        divs_2.appendChild(div_3);
+
+        // Description
+
+        let div_4 = document.createElement('div');
+        div_4.classList.add('field');
+
+        let lb_description = document.createElement('label');
+        lb_description.htmlFor = `description-${count}`;
+        let textarea_description = document.createElement('textarea');
+        textarea_description.name = `description-${count}`;
+
+        div_4.appendChild(lb_description);
+        div_4.appendChild(textarea_description)
+
+        sub_form.appendChild(h_3);
+        sub_form.appendChild(divs_1);
+        sub_form.appendChild(divs_2);
+        sub_form.appendChild(div_4);
+
+    }, false);
+
+
+    const form_app = document.getElementById('form-app');
+    form_app.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        let dados = Object.fromEntries(new FormData(form_app));
+
+        console.log(dados);
+        const resposta = fetch("http://localhost:8000/candidatura", {
+                method: "POST",
+
+                headers: {
+                    "Content-type": "application/json",
+                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                },
+                body: JSON.stringify(dados)
+            }).then(response => response.text())
+            .then(data => {
+                console.log("Resposta: ", data);
+
+            }).catch(err => console.log("Errs:", err));
+
+    }, false);
+</script>
 
 @endsection
