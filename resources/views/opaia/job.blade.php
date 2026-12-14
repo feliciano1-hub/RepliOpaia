@@ -140,36 +140,40 @@
             <div class="fields">
                 <div class="field">
                     <label for="first-name">First name *</label>
-                    <input type="text" name="first-name">
+                    <input type="text" name="first-name" id="fname" required>
                 </div>
 
                 <div class="field">
                     <label for="last-name">Last name *</label>
-                    <input type="text" name="last-name">
+                    <input type="text" name="last-name" id="lname" required>
                 </div>
             </div>
             <div class="fields">
                 <div class="field">
                     <label for="year-birth">Year of birth *</label>
-                    <input type="number" name="year-birth" min="1930" max="2008">
+                    <input type="number" name="year-birth" min="1930" max="2008" id="ybirth" required>
                 </div>
 
                 <div class="field">
                     <label for="nationality">Nationality *</label>
-                    <input type="text" name="nationality">
+                    <input type="text" name="nationality" id="nt" required>
                 </div>
             </div>
 
             <div class="fields">
                 <div class="field">
                     <label for="residence">Country of residence *</label>
-                    <input type="text" name="residence">
+                    <input type="text" name="residence" id="resi" required>
                 </div>
 
                 <div class="field field-select">
                     <label for="education">Education *</label>
-                    <select name="education">
-                        <option>Teste</option>
+                    <select name="education" required>
+                        <option>Ensino Básico</option>
+                        <option>Ensino Secundário</option>
+                        <option>Ensino Superior</option>
+                        <option>Mestrado</option>
+                        <option>Doutoramento</option>
                     </select>
                 </div>
             </div>
@@ -177,19 +181,19 @@
             <div class="fields">
                 <div class="field">
                     <label for="email">Email *</label>
-                    <input type="email" name="email">
+                    <input type="email" name="email" id="email" required>
                 </div>
 
                 <div class="field">
                     <label for="mobile-phone">Mobile phone *</label>
-                    <input type="text" name="mobile-phone">
+                    <input type="text" name="mobile-phone" id="phone" required>
                 </div>
             </div>
 
             <div class="fields">
                 <div class="field">
                     <label for="degree">Course/Degree</label>
-                    <input type="text" name="degree">
+                    <input type="text" name="degree" required id="degree">
                 </div>
             </div>
             <div class="checkbox">
@@ -207,35 +211,37 @@
                 <input type="number" name="count" hidden id="jobs">
             </div>
 
-            <div class="sub-form" id="sub-form">
-                <h3>Job 1</h3>
-              
+            <div id="container-jobs">
+                <div class="sub-form" id="sub-form">
+                    <h3>Job 1</h3>
+
                     <div class="fields">
                         <div class="field">
                             <label for="company-1">Company</label>
-                            <input type="text" name="company-1">
+                            <input type="text" name="company-1" required id="company-1">
                         </div>
                     </div>
 
                     <div class="fields">
                         <div class="field">
                             <label for="start-year-1">Start year</label>
-                            <input type="number" name="start-year-1">
+                            <input type="number" name="start-year-1" id="ystart">
                         </div>
 
                         <div class="field">
                             <label for="end-year-1">End year</label>
-                            <input type="number" name="end-year-1" placeholder="Leave blank if current">
+                            <input type="number" name="end-year-1" placeholder="Leave blank if current" id="yend">
                         </div>
 
 
                     </div>
                     <div class="field">
                         <label for="description-1">Description</label>
-                        <textarea name="description-1">
+                        <textarea name="description-1" id="descri">
 
                         </textarea>
                     </div>
+                </div>
             </div>
 
             <div class="btn-form">
@@ -246,7 +252,7 @@
                     </div>
                 </div>
                 <div class="btns-form">
-                    <button id="btn-cancel">Cancel</button>
+                    <button id="btn-cancel" onclick="fecha(1)">Cancel</button>
                     <button id="btn-submit">Submit</button>
                 </div>
             </div>
@@ -256,11 +262,38 @@
 
 <!-- Enviar candidatura -->
 <script>
+    let jobbox = document.getElementById('jobbox');
+    let work = document.getElementsByClassName('work')[0];
+    let containerJobs = document.getElementById('container-jobs');
     const btn_add = document.getElementById('btn-add');
-    let sub_form = document.getElementById('sub-form');
     let jobs = document.getElementById('jobs');
+    let company = document.getElementById('company-1');
     let count = 1;
+    let wk = true;
 
+    jobbox.addEventListener('click', addBox);
+
+
+    // Function AddCompany
+    function addBox() {
+        if (wk) {
+            work.style.display = "none";
+            containerJobs.style.display = "none";
+            while (count > 1) {
+                containerJobs.children[--count].remove();
+            }
+            company.disabled = true;
+            wk = false;
+            count = 0;
+        } else {
+            work.style.display = "flex";
+            containerJobs.style.display = "block";
+            company.disabled = false;
+            wk = true;
+            count = 1;
+        }
+
+    }
     btn_add.addEventListener('click', function() {
         let h_3 = document.createElement('h3');
         h_3.textContent = `Job ${++count}`;
@@ -329,33 +362,53 @@
         div_4.appendChild(lb_description);
         div_4.appendChild(textarea_description)
 
+        let sub_form = document.createElement('div');
+        sub_form.classList.add('sub-form');
+
         sub_form.appendChild(h_3);
         sub_form.appendChild(divs_1);
         sub_form.appendChild(divs_2);
         sub_form.appendChild(div_4);
 
+        containerJobs.appendChild(sub_form);
+
     }, false);
 
+    const email = document.getElementById('email');
+    const mobile = document.getElementById('phone');
+    let terms = document.getElementById('terms');
 
     const form_app = document.getElementById('form-app');
     form_app.addEventListener('submit', async function(event) {
         event.preventDefault();
+
+
+        let y = checkEmail(email);
+        let x = checkmobile(mobile);
+        let z = checkTerms(terms);
+
         let dados = Object.fromEntries(new FormData(form_app));
 
-        console.log(dados);
-        const resposta = fetch("http://localhost:8000/candidatura", {
-                method: "POST",
 
-                headers: {
-                    "Content-type": "application/json",
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify(dados)
-            }).then(response => response.text())
-            .then(data => {
-                console.log("Resposta: ", data);
+        if (y && x && z) {
+            const resposta = fetch("http://localhost:8000/candidatura", {
+                    method: "POST",
 
-            }).catch(err => console.log("Errs:", err));
+                    headers: {
+                        "Content-type": "application/json",
+                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: JSON.stringify(dados)
+                })
+                .then(data => {
+                    if(data.status == 200){
+                        emptyFields();
+                    }else{
+                        console.log('Resposta: ', data);
+                    }
+
+                }).catch(err => console.log("Errs:", err));
+        }
 
     }, false);
 </script>

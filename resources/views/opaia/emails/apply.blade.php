@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title></title>
 </head>
+
 <body>
     <h2>Nova Candidatura</h2>
 
@@ -19,18 +20,18 @@
     <p><strong>Curso:</strong> {{ $dados['degree'] }}</p>
     <p><strong>Licensa de condução:</strong>
         @if (isset($dados['licensebox']))
-            Sim
-        else 
-            Não
+        Sim
+        else
+        Não
         @endif
     </p>
     <p><strong>Primeiro Trabalho:</strong>
         @if (isset($dados['jobbox']))
-            Sim
-        else 
-            Não
+        Sim
+        else
+        Não
         @endif
-        
+
     </p>
 
     <h2>Experiencia de Trabalho</h2>
@@ -39,7 +40,7 @@
         <p><strong>Início:</strong> {{ $dados['start-year-'+$i] }}</p>
         <p><strong>Fim:</strong> {{ $dados['end-year-'+$i] }}</p>
         <p><strong>Descrição:</strong> {{ $dados['description-'+$i] }}</p>
-    @endfor
+        @endfor
 
 </body>
 

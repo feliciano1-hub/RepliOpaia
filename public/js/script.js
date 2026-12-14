@@ -143,7 +143,6 @@ if (icon_back != null) {
 }
 
 // Modal
-
 let modal = document.querySelector('.modal');
 let icon_close = document.getElementsByClassName('icon-close');
 let body = document.querySelector('body');
@@ -170,21 +169,48 @@ function fecha(p) {
     setTimeout(function () {
         modal.style.visibility = 'hidden';
         body.classList.remove('open-modal');
+        
+        if(jobbox.checked){
+            addBox();
+            jobbox.checked = false;
+        }else{
+            addBox();
+            addBox();
+        }
+    
+        emptyFields();
 
         if (job_modal != null) {
             job_modal.style.display = "none";
             form_modal.style.display = "none";
-        }else{
+        } else {
             modal_esg[p].style.display = "none";
         }
 
     }, 200);
 }
 
-// function fechar(p) {
-//     fecha(p);
-    
-// }
+function emptyFields(){
+
+    let inputs = document.querySelectorAll('.form-modal input');
+    let firstName = document.getElementById('fname');
+    let lastName = document.getElementById('lname');
+    let birth = document.getElementById('ybirth');
+    let nt = document.getElementById('nt');
+    let resi = document.getElementById('resi');
+    let degree = document.getElementById('degree');
+    let  license = document.getElementById('licensebox');
+    let ystart = document.getElementById('ystart');
+    let yend = document.getElementById('yend');
+    let descri = document.getElementById('descri');
+
+    firstName.value = lastName.value = birth.value = nt.value = resi.value = degree.value = "";
+    ystart.value = yend.value = company.value = email.value = mobile.value = "";
+    descri.value = null;
+
+    // CheckBox
+    license.checked = jobbox.checked = terms.checked = false ;
+}
 
 function modals() {
     for (let i = 0; i < icon_close.length; i++) {
@@ -194,15 +220,106 @@ function modals() {
     body.classList.add('open-modal');
 
     if (job_modal != null) job_modal.style.display = "flex";
-
-
-    // icon_close[0].classList.remove('active');
-    // icon_close[1].classList.remove('active');
 }
 
 function openaply() {
     job_modal.style.display = "none";
     form_modal.style.display = "flex";
 }
+
+
+// Show input error message
+function showErr(input) {
+    const formControl = input.parentElement;
+    formControl.classList.add('erro');
+
+    if (input.id == 'message') {
+        const small = formControl.querySelector('small');
+        small.textContent = "Todos os campos devem ser preenchidos";
+        small.style.color = "red";
+    }
+}
+
+// Show success outline
+function showsuccess(input) {
+    const formControl = input.parentElement;
+    formControl.classList.remove('erro');
+}
+
+// Check required is valid
+function checkEmail(input) {
+    const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
+    if (!re.test(input.value.trim())) {
+        showErr(input);
+        return false;
+    } else {
+        showsuccess(input);
+    }
+
+    return true;
+}
+
+// Check required fields
+function checkRequired(inputArr) {
+    let count = 0;
+    for (let i = 0; i < inputArr.length; i++) {
+        if (inputArr[i].value.trim() === '') {
+            showErr(inputArr[i]);
+            count++;
+        } else {
+            showsuccess(inputArr[i]);
+        }
+    }
+
+    if (count != 0) return false;
+    else return true;
+}
+
+// Check mobile phone
+
+function checkmobile(mobile) {
+    let teste = /(([0-9]))$/;
+
+    if (teste.test(mobile.value.trim())) {
+        showsuccess(mobile);
+        return true;
+    }
+    showErr(mobile);
+
+    return false;
+}
+
+function checkTerms(terms) {
+    if (terms.checked) {
+        return true;
+    }
+    return false;
+}
+
+
+// Check input length
+// function checkLength(input, min, max){
+//     if(input.value.length<min){
+//         showErr(input, `${getFieldName(input)} must be at least ${min} characters`);
+//     }else if(input.value.length>max){
+//         showErr(input, `${getFieldName(input)} must be less than ${max} characters`);
+//     }
+// }
+
+// Check passwords match
+// function checkPasswordsMatch(input1, input2){
+//     if(input1.value !== input2.value){
+//         showErr(input2, 'Passwords do not match');
+//     }
+// }
+
+
+// Get fieldname
+// function getFieldName(input){
+//     return input.id.charAt(0).toUpperCase()+ input.id.slice(1);
+// }
+
+
 
 

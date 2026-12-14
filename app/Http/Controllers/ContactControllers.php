@@ -12,10 +12,10 @@ class ContactControllers extends Controller
     
     public function send(Request $request){
          
-        Mail::to('devfuca@gmail.com')->send(new ContactMail($request->all()));
+        Mail::to('devfuca@hotmail.com')->send(new ContactMail($request->all()));
 
         return response()->json([
-            'success' =>true,
+            'status' =>true,
             'message'=>'Mensagem enviada com sucesso'
         ]);
 
