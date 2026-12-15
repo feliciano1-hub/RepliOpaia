@@ -1186,6 +1186,23 @@ footer a:hover {
 .form-modal form::-webkit-scrollbar-thumb:hover {
     background: #c85811;
 }
+/* 
+.form-modal form::-webkit-scrollbar-button{
+    display: block;
+    height: 15px;
+    background-color: transparent;
+}
+
+.form-modal form::-webkit-scrollbar-button:vertical:decrement{
+    background: linear-gradient(135deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat,
+        linear-gradient(225deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat;
+}
+
+.form-modal form::-webkit-scrollbar-button:vertical:decrement {
+    background:
+        linear-gradient(45deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat,
+        linear-gradient(315deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat;
+} */
 
 .form-modal .icon-close {
     right: 20px;
@@ -1197,6 +1214,10 @@ footer a:hover {
     flex-direction: column;
     gap: 5px;
     margin-bottom: 40px;
+}
+
+#jobs{
+    display: none;
 }
 
 .form-title h4 {
@@ -1244,7 +1265,7 @@ footer a:hover {
 }
 
 .field-select::after {
-    content: "▼";
+    content: "⌵";
     position: absolute;
     right: 10px;
     top: 50%;

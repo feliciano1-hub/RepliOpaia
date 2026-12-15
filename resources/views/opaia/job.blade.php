@@ -207,8 +207,8 @@
 
             <div class="work">
                 <h3>Work experience</h3>
-                <button id="btn-add"><span>+</span> Add</button>
-                <input type="number" name="count" hidden id="jobs">
+                <button type="button" id="btn-add"><span>+</span> Add</button>
+                <input type="number" name="jobs" id="jobs">
             </div>
 
             <div id="container-jobs">
@@ -252,8 +252,8 @@
                     </div>
                 </div>
                 <div class="btns-form">
-                    <button id="btn-cancel" onclick="fecha(1)">Cancel</button>
-                    <button id="btn-submit">Submit</button>
+                    <button type="button" id="btn-cancel" onclick="fecha(1)">Cancel</button>
+                    <button type="submit" id="btn-submit">Submit</button>
                 </div>
             </div>
         </form>
@@ -269,6 +269,7 @@
     let jobs = document.getElementById('jobs');
     let company = document.getElementById('company-1');
     let count = 1;
+    jobs.value = count;
     let wk = true;
 
     jobbox.addEventListener('click', addBox);
@@ -285,92 +286,97 @@
             company.disabled = true;
             wk = false;
             count = 0;
+            jobs.value = count;
         } else {
             work.style.display = "flex";
             containerJobs.style.display = "block";
             company.disabled = false;
             wk = true;
-            count = 1;
+            count = jobs.value = 1;
         }
 
     }
     btn_add.addEventListener('click', function() {
-        let h_3 = document.createElement('h3');
-        h_3.textContent = `Job ${++count}`;
-        jobs.value = count;
+        if (count < 3) {
+            let h_3 = document.createElement('h3');
+            h_3.textContent = `Job ${++count}`;
+            jobs.value = count;
 
-        let divs_1 = document.createElement('div');
-        divs_1.classList.add('fields');
-        let div_1 = document.createElement('div');
-        div_1.classList.add('field');
+            let divs_1 = document.createElement('div');
+            divs_1.classList.add('fields');
+            let div_1 = document.createElement('div');
+            div_1.classList.add('field');
 
-        let lb_company = document.createElement('label');
-        let input_company = document.createElement('input');
-        lb_company.htmlFor = `company-${count}`;
-        lb_company.textContent = "Company";
-        input_company.name = `company-${count}`;
-        input_company.type = "text";
-
-
-        divs_1.appendChild(div_1);
-        div_1.appendChild(lb_company);
-        div_1.appendChild(input_company);
-
-        // Start year and End year
-
-        let divs_2 = document.createElement('div');
-        divs_2.classList.add('fields');
-        let div_2 = document.createElement('div');
-        div_2.classList.add('field');
-        let div_3 = document.createElement('div');
-        div_3.classList.add('field');
-
-        let lb_startyear = document.createElement('label');
-        let input_startyear = document.createElement('input');
-        lb_startyear.htmlFor = `start-year-${count}`;
-        lb_startyear.textContent = "Start year";
-        input_startyear.name = `start-year-${count}`;
-        input_startyear.type = "number";
-
-        let lb_endyear = document.createElement('label');
-        let input_endyear = document.createElement('input');
-        lb_endyear.htmlFor = `end-year-${count}`;
-        lb_endyear.textContent = "End year";
-        input_endyear.name = `end-year-${count}`;
-        input_endyear.type = "number";
-        input_endyear.placeholder = "Leave blank if current";
+            let lb_company = document.createElement('label');
+            let input_company = document.createElement('input');
+            lb_company.htmlFor = `company-${count}`;
+            lb_company.textContent = "Company";
+            input_company.name = `company-${count}`;
+            input_company.type = "text";
 
 
-        div_2.appendChild(lb_startyear);
-        div_2.appendChild(input_startyear);
-        divs_2.appendChild(div_2);
+            divs_1.appendChild(div_1);
+            div_1.appendChild(lb_company);
+            div_1.appendChild(input_company);
 
-        div_3.appendChild(lb_endyear);
-        div_3.appendChild(input_endyear);
-        divs_2.appendChild(div_3);
+            // Start year and End year
 
-        // Description
+            let divs_2 = document.createElement('div');
+            divs_2.classList.add('fields');
+            let div_2 = document.createElement('div');
+            div_2.classList.add('field');
+            let div_3 = document.createElement('div');
+            div_3.classList.add('field');
 
-        let div_4 = document.createElement('div');
-        div_4.classList.add('field');
+            let lb_startyear = document.createElement('label');
+            let input_startyear = document.createElement('input');
+            lb_startyear.htmlFor = `start-year-${count}`;
+            lb_startyear.textContent = "Start year";
+            input_startyear.name = `start-year-${count}`;
+            input_startyear.type = "number";
 
-        let lb_description = document.createElement('label');
-        lb_description.htmlFor = `description-${count}`;
-        let textarea_description = document.createElement('textarea');
-        textarea_description.name = `description-${count}`;
+            let lb_endyear = document.createElement('label');
+            let input_endyear = document.createElement('input');
+            lb_endyear.htmlFor = `end-year-${count}`;
+            lb_endyear.textContent = "End year";
+            input_endyear.name = `end-year-${count}`;
+            input_endyear.type = "number";
+            input_endyear.placeholder = "Leave blank if current";
 
-        div_4.appendChild(lb_description);
-        div_4.appendChild(textarea_description)
 
-        let sub_form = document.createElement('div');
-        sub_form.classList.add('sub-form');
+            div_2.appendChild(lb_startyear);
+            div_2.appendChild(input_startyear);
+            divs_2.appendChild(div_2);
 
-        sub_form.appendChild(h_3);
-        sub_form.appendChild(divs_1);
-        sub_form.appendChild(divs_2);
-        sub_form.appendChild(div_4);
+            div_3.appendChild(lb_endyear);
+            div_3.appendChild(input_endyear);
+            divs_2.appendChild(div_3);
 
-        containerJobs.appendChild(sub_form);
+            // Description
+
+            let div_4 = document.createElement('div');
+            div_4.classList.add('field');
+
+            let lb_description = document.createElement('label');
+            lb_description.htmlFor = `description-${count}`;
+            let textarea_description = document.createElement('textarea');
+            textarea_description.name = `description-${count}`;
+
+            div_4.appendChild(lb_description);
+            div_4.appendChild(textarea_description)
+
+            let sub_form = document.createElement('div');
+            sub_form.classList.add('sub-form');
+
+            sub_form.appendChild(h_3);
+            sub_form.appendChild(divs_1);
+            sub_form.appendChild(divs_2);
+            sub_form.appendChild(div_4);
+
+            containerJobs.appendChild(sub_form);
+        }else{
+            alert('Só pode adicionar 3 experiencia de trabalho');
+        }
 
     }, false);
 
@@ -401,9 +407,10 @@
                     body: JSON.stringify(dados)
                 })
                 .then(data => {
-                    if(data.status == 200){
+                    if (data.status == 200) {
                         emptyFields();
-                    }else{
+                        fecha(1);
+                    } else {
                         console.log('Resposta: ', data);
                     }
 

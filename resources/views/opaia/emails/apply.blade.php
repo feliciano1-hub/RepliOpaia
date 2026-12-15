@@ -21,26 +21,28 @@
     <p><strong>Licensa de condução:</strong>
         @if (isset($dados['licensebox']))
         Sim
-        else
+        @else
         Não
         @endif
     </p>
     <p><strong>Primeiro Trabalho:</strong>
         @if (isset($dados['jobbox']))
         Sim
-        else
+        @else
         Não
         @endif
-
     </p>
 
-    <h2>Experiencia de Trabalho</h2>
-    @for ($i =1 ; $i<=$dados['count']; $i++)
-        <p><strong>Empresa:</strong> {{ $dados['company-'+$i] }}</p>
-        <p><strong>Início:</strong> {{ $dados['start-year-'+$i] }}</p>
-        <p><strong>Fim:</strong> {{ $dados['end-year-'+$i] }}</p>
-        <p><strong>Descrição:</strong> {{ $dados['description-'+$i] }}</p>
+
+    @if(intval($dados['jobs'])>0)
+       <h2>Experiencia de Trabalho</h2>
+        @for ($i =1 ; $i<=intval($dados['jobs']); $i++)
+            <p><strong>Empresa:</strong> {{ $dados['company-'.$i] }}</p>
+            <p><strong>Início:</strong> {{ $dados['start-year-'.$i] }}</p>
+            <p><strong>Fim:</strong> {{ $dados['end-year-'.$i] }}</p>
+            <p style="width: 500px"><strong>Descrição:</strong> {{ $dados['description-'.$i] }}</p>
         @endfor
+    @endif
 
 </body>
 
