@@ -49,29 +49,33 @@
                     <h4>Contact Form</h4>
                     <div class="field">
                         <label for="name">Full name</label>
-                        <input type="text" name="name">
+                        <input type="text" name="name" id="username">
+                        
                     </div>
 
                     <div class="field">
                         <label for="email">Email</label>
-                        <input type="email" name="email">
+                        <input type="email" name="email" id="email">
+                        
                     </div>
 
                     <div class="field">
                         <label for="organisation">Organisation(Opcional)</label>
-                        <input type="text" name="organisation">
+                        <input type="text" name="organisation" id="organization">
                     </div>
 
                     <div class="field">
                         <label for="subject">Subject</label>
-                        <input type="text" name="subject">
+                        <input type="text" name="subject" id="subject">
+                        
                     </div>
 
                     <div class="field">
                         <label for="message">Message</label>
-                        <textarea name="message">
+                        <textarea name="message" id="message">
 
                         </textarea>
+                        <small></small>
                     </div>
                     <button type="submit">Submit Message</button>
                 </form>
@@ -82,7 +86,7 @@
         <div class="our-office">
             <div class="email-office">
                 <p>For press, communications, or interview enquiries:</p>
-                <a>geral@opaia.co.ao</a>
+                <a href="mailto:devfuca@hotmail.com">geral@opaia.co.ao</a>
             </div>
 
             <div class="endereco-office our-values">
@@ -94,13 +98,6 @@
                     Dubai<br>
                     United Arab Emirates</p><br><br>
                 <p>Phone: (+971) 58 286 5827</p>
-                <!-- <h3>Join Our Team</h3>
-                    <div class="line"></div>
-                    <div class="about-company">
-                        <p> We welcome applications from qualified professionals and emerging talent who are aligned with Opaia Group’s values and growth ambitions.</p>
-                        <p>To apply, please fill in the form below:</p>
-                    </div> -->
-
             </div>
         </div>
     </div>
@@ -109,23 +106,46 @@
 <script>
     const form_contact = document.getElementById('form-contact');
 
+    const username = document.getElementById('username');
+    const useremail = document.getElementById('email');
+    const subject = document.getElementById('subject');
+    const message = document.getElementById('message');
+    const org = document.getElementById("organization");
+
     form_contact.addEventListener('submit', async function(event) {
         event.preventDefault();
-        let dados = Object.fromEntries(new FormData(form_contact));
 
-        const resposta = fetch("http://localhost:8000/message", {
-                method: "POST",
-                headers: {
-                    "Content-type": "application/json",
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify(dados)
-            }).then(response => response.text())
-            .then(data => {
-                console.log("Resposta: ", data);
+        const x = checkRequired([username, useremail, subject, message]);
+        const y = checkEmail(useremail);
 
-            }).catch(err => console.log("Errs:", err));
+        if (x && y) {
+            let dados = Object.fromEntries(new FormData(form_contact));
+
+            const resposta = fetch("http://localhost:8000/message", {
+                    method: "POST",
+                    headers: {
+                        "Content-type": "application/json",
+                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: JSON.stringify(dados)
+                })
+                .then(data => {
+                    console.log("Resposta: ", data.status);
+                    if(data.status ==200){
+                        username.value = "";
+                        useremail.value = "";
+                        subject.value = "";
+                        message.value = "";
+                        org.value = "";
+                    }
+
+                }).catch(err => console.log("Errs:", err));
+        }
     }, false);
+
+    message.addEventListener('click', function(){
+        this.setSelectionRange(0,0);
+    })
 </script>
 
 @endsection

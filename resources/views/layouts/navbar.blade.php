@@ -17,27 +17,28 @@
             <div class="logo"><a href="{{route('home')}}"><img id="img-logo" src="{{asset('img/opaia-logo-CLBjPFh0.png')}}" width="220" alt="logo"></a></div>
             <div class="nav-links">
                 <ul class="nav-link">
-                    <li class="op-link {{$h}}"><a href="{{route('home')}}">Home</a>
+                    <a href="{{route('home')}}" class="op-link {{$h}}"><li>Home
                         <div class="line-1"></div>
-                    </li>
-                    <li class="op-link {{$ab}}"><a href="{{route('about')}}">About</a>
+                    </li></a>
+                    <a class="op-link {{$ab}}" href="{{route('about')}}"><li>About
                         <div class="line-1"></div>
-                    </li>
-                    <li class="op-link {{$b}}"><a href="{{route('business')}}">Business Units</a>
-                        <div class="line-1"></div>
-                    </li>
-                    <li class="op-link {{$j}}"><a href="{{route('job')}}">Job Oportunities</a>
-                        <div class="line-1"></div>
-                    </li>
-                    <li class="op-link  {{$e}}"><a href="{{route('esg')}}">ESG</a>
-                        <div class="line-1"></div>
-                    </li>
-                    <li class="op-link {{$m}}"><a href="{{route('media')}}">News & Media</a>
-                        <div class="line-1"></div>
-                    </li>
-                    <li class="op-link {{$c}}"><a href="{{route('contact')}}">Contact</a>
-                        <div class="line-1"></div>
-                    </li>
+                        </li>
+                    </a>
+                    <a class="op-link {{$b}}" href="{{route('business')}}"><li >Business Units
+                        <div class="line-1"></div></li>
+                    </a>
+                    <a class="op-link {{$j}}" href="{{route('job')}}"><li >Job Oportunities
+                        <div class="line-1"></div></li>
+                    </a>
+                    <a class="op-link  {{$e}}" href="{{route('esg')}}"><li >ESG
+                        <div class="line-1"></div></li>
+                    </a>
+                    <a class="op-link {{$m}}" href="{{route('media')}}"><li >News & Media
+                        <div class="line-1"></div></li>
+                    </a>
+                    <a class="op-link {{$c}}" href="{{route('contact')}}"><li >Contact
+                        <div class="line-1"></div></li>
+                    </a>
                 </ul>
                 <div class="nav-mobile">
                     <div class="btn-select" id="btn-select">

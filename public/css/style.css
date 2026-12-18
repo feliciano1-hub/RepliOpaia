@@ -1067,7 +1067,7 @@ footer a:hover {
 
 .job-modal {
     width: 650px;
-    height: 770px;
+    max-height: 880px;
     background: #051936ff;
     border-radius: 15px;
     border: solid 0.1px #77767646;
@@ -1154,7 +1154,6 @@ footer a:hover {
 
 .form-modal {
     display: none;
-    height: 840px;
     padding-right: 3px;
 }
 
@@ -1163,7 +1162,6 @@ footer a:hover {
     padding-right: 20px;
     padding-left: 2px;
     position: relative;
-
 }
 
 /* Largura da scrollbar */
@@ -1188,6 +1186,20 @@ footer a:hover {
     background: #c85811;
 }
 
+.form-modal form::-webkit-scrollbar-button {
+    height: 5px;
+}
+
+.form-modal form::-webkit-scrollbar-button:vertical:increment {
+    background: linear-gradient(45deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat,
+                linear-gradient(315deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat;
+}
+
+.form-modal form::-webkit-scrollbar-button:vertical:decrement {
+    background: linear-gradient(225deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat,
+                linear-gradient(135deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat; 
+}
+
 .form-modal .icon-close {
     right: 20px;
 }
@@ -1198,6 +1210,10 @@ footer a:hover {
     flex-direction: column;
     gap: 5px;
     margin-bottom: 40px;
+}
+
+#jobs {
+    display: none;
 }
 
 .form-title h4 {
@@ -1228,6 +1244,15 @@ footer a:hover {
     border: none;
 }
 
+.sub-form .descri {
+    height: 100px;
+}
+
+.descri:focus {
+    outline: solid 2px #e56114af;
+    border: none;
+}
+
 .field-select {
     position: relative;
 }
@@ -1245,7 +1270,7 @@ footer a:hover {
 }
 
 .field-select::after {
-    content: "▼";
+    content: "⌵";
     position: absolute;
     right: 10px;
     top: 50%;
@@ -1258,6 +1283,15 @@ footer a:hover {
     outline: solid 2px #e56114af;
     border: none;
 }
+
+.field select option {
+    background-color: #051936ff;
+}
+
+/* .field select option:hover{
+    color: #e56114af;
+    background-color: transparent;
+} */
 
 .checkbox {
     color: whitesmoke;
@@ -1328,11 +1362,25 @@ footer a:hover {
     border: solid 0.5px #7776766e;
     border-radius: 10px;
     color: whitesmoke;
+    position: relative;
 }
 
 .sub-form h3 {
-    color: gray;
+    color: #808080;
     margin-bottom: 10px;
+    font-size: small;
+}
+
+.sub-form button {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: none;
+    border: none;
+}
+
+#btn-delete {
+    display: none;
 }
 
 .btn-form {
@@ -1578,8 +1626,15 @@ footer a:hover {
     outline: none;
     color: #f5eee3ff;
     padding: 0px 10px;
-
 }
+
+.field.erro input {
+    border: none;
+    outline: solid 2px red;
+}
+
+
+
 
 .field textarea {
     height: 150px;
@@ -1590,6 +1645,7 @@ footer a:hover {
     outline: none;
     color: #f5eee3ff;
     padding-left: 10px;
+    padding-top: 10px;
 }
 
 .formulario form button {
@@ -2004,6 +2060,17 @@ footer a:hover {
 
     .nav-bar .nav-link a {
         font-size: 15px;
+
+
+    }
+
+    .nav-bar ul li .line-1 {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0%;
+        height: 2px;
+        background-color: transparent;
     }
 
     .active {

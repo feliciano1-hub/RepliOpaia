@@ -140,36 +140,40 @@
             <div class="fields">
                 <div class="field">
                     <label for="first-name">First name *</label>
-                    <input type="text" name="first-name">
+                    <input type="text" name="first-name" id="fname" required>
                 </div>
 
                 <div class="field">
                     <label for="last-name">Last name *</label>
-                    <input type="text" name="last-name">
+                    <input type="text" name="last-name" id="lname" required>
                 </div>
             </div>
             <div class="fields">
                 <div class="field">
                     <label for="year-birth">Year of birth *</label>
-                    <input type="number" name="year-birth" min="1930" max="2008">
+                    <input type="number" name="year-birth" min="1930" max="2008" id="ybirth" required>
                 </div>
 
                 <div class="field">
                     <label for="nationality">Nationality *</label>
-                    <input type="text" name="nationality">
+                    <input type="text" name="nationality" id="nt" required>
                 </div>
             </div>
 
             <div class="fields">
                 <div class="field">
                     <label for="residence">Country of residence *</label>
-                    <input type="text" name="residence">
+                    <input type="text" name="residence" id="resi" required>
                 </div>
 
                 <div class="field field-select">
                     <label for="education">Education *</label>
-                    <select name="education">
-                        <option>Teste</option>
+                    <select name="education" required>
+                        <option>Ensino Básico</option>
+                        <option>Ensino Secundário</option>
+                        <option>Ensino Superior</option>
+                        <option>Mestrado</option>
+                        <option>Doutoramento</option>
                     </select>
                 </div>
             </div>
@@ -177,19 +181,19 @@
             <div class="fields">
                 <div class="field">
                     <label for="email">Email *</label>
-                    <input type="email" name="email">
+                    <input type="email" name="email" id="email" required>
                 </div>
 
                 <div class="field">
                     <label for="mobile-phone">Mobile phone *</label>
-                    <input type="text" name="mobile-phone">
+                    <input type="text" name="mobile-phone" id="phone" required>
                 </div>
             </div>
 
             <div class="fields">
                 <div class="field">
                     <label for="degree">Course/Degree</label>
-                    <input type="text" name="degree">
+                    <input type="text" name="degree" required id="degree">
                 </div>
             </div>
             <div class="checkbox">
@@ -203,39 +207,42 @@
 
             <div class="work">
                 <h3>Work experience</h3>
-                <button id="btn-add"><span>+</span> Add</button>
-                <input type="number" name="count" hidden id="jobs">
+                <button type="button" id="btn-add"><span>+</span> Add</button>
+                <input type="number" name="jobs" id="jobs">
             </div>
 
-            <div class="sub-form" id="sub-form">
-                <h3>Job 1</h3>
-              
+            <div id="container-jobs">
+                <div class="sub-form" id="sub-form">
+                    <h3>Job 1</h3>
+                    <button type="button" id="btn-delete"><img src="{{asset('img/icon/icons8-trash.svg')}}" width="20"></button>
+
                     <div class="fields">
                         <div class="field">
                             <label for="company-1">Company</label>
-                            <input type="text" name="company-1">
+                            <input type="text" name="company-1" required id="company-1" class="company">
                         </div>
                     </div>
 
                     <div class="fields">
                         <div class="field">
                             <label for="start-year-1">Start year</label>
-                            <input type="number" name="start-year-1">
+                            <input type="number" name="start-year-1" id="ystart" class="start-y">
                         </div>
 
                         <div class="field">
                             <label for="end-year-1">End year</label>
-                            <input type="number" name="end-year-1" placeholder="Leave blank if current">
+                            <input type="number" name="end-year-1" placeholder="Leave blank if current" id="yend" class="end-y">
                         </div>
 
 
                     </div>
                     <div class="field">
                         <label for="description-1">Description</label>
-                        <textarea name="description-1">
+                        <textarea name="description-1" id="descri" class="descri">
 
                         </textarea>
                     </div>
+                </div>
             </div>
 
             <div class="btn-form">
@@ -246,8 +253,8 @@
                     </div>
                 </div>
                 <div class="btns-form">
-                    <button id="btn-cancel">Cancel</button>
-                    <button id="btn-submit">Submit</button>
+                    <button type="button" id="btn-cancel" onclick="fecha(1)">Cancel</button>
+                    <button type="submit" id="btn-submit">Submit</button>
                 </div>
             </div>
         </form>
@@ -256,106 +263,235 @@
 
 <!-- Enviar candidatura -->
 <script>
+    let jobbox = document.getElementById('jobbox');
+    let work = document.getElementsByClassName('work')[0];
+    let containerJobs = document.getElementById('container-jobs');
     const btn_add = document.getElementById('btn-add');
-    let sub_form = document.getElementById('sub-form');
     let jobs = document.getElementById('jobs');
+    let company = document.getElementById('company-1');
+    let btndelete = document.getElementById('btn-delete');
+    let descri = document.getElementById('descri');
     let count = 1;
+    jobs.value = count;
+    let wk = true;
+
+    jobbox.addEventListener('click', addBox);
+    descri.addEventListener('click', function() {
+        this.setSelectionRange(0, 0);
+    });
+
+
+    // Function AddCompany
+    function addBox() {
+        if (wk) {
+            work.style.display = "none";
+            containerJobs.style.display = "none";
+            while (count > 1) {
+                containerJobs.children[--count].remove();
+            }
+            company.disabled = true;
+            wk = false;
+            count = 0;
+            jobs.value = count;
+        } else {
+            work.style.display = "flex";
+            containerJobs.style.display = "block";
+            company.disabled = false;
+            wk = true;
+            count = jobs.value = 1;
+            // let db = document.querySelector('.sub-form button');
+            // db.style.display = "none";
+
+        }
+    }
 
     btn_add.addEventListener('click', function() {
-        let h_3 = document.createElement('h3');
-        h_3.textContent = `Job ${++count}`;
-        jobs.value = count;
+        if (count < 2) {
+            let subPrincipal = document.querySelector('.sub-form');
+            let btndel = document.querySelector('.sub-form button');
+            btndel.style.display = "block";
+            btndel.addEventListener('click', function() {
+                subPrincipal.remove();
+                updateJobs();
+            }, false);
+        }
 
-        let divs_1 = document.createElement('div');
-        divs_1.classList.add('fields');
-        let div_1 = document.createElement('div');
-        div_1.classList.add('field');
+        if (count < 3) {
+            let h_3 = document.createElement('h3');
+            let btnDelete = document.createElement('button');
+            let img = document.createElement('img');
 
-        let lb_company = document.createElement('label');
-        let input_company = document.createElement('input');
-        lb_company.htmlFor = `company-${count}`;
-        lb_company.textContent = "Company";
-        input_company.name = `company-${count}`;
-        input_company.type = "text";
+            img.src = "/img/icon/icons8-trash.svg";
+            img.width = "20";
 
-
-        divs_1.appendChild(div_1);
-        div_1.appendChild(lb_company);
-        div_1.appendChild(input_company);
-
-        // Start year and End year
-
-        let divs_2 = document.createElement('div');
-        divs_2.classList.add('fields');
-        let div_2 = document.createElement('div');
-        div_2.classList.add('field');
-        let div_3 = document.createElement('div');
-        div_3.classList.add('field');
-
-        let lb_startyear = document.createElement('label');
-        let input_startyear = document.createElement('input');
-        lb_startyear.htmlFor = `start-year-${count}`;
-        lb_startyear.textContent = "Start year";
-        input_startyear.name = `start-year-${count}`;
-        input_startyear.type = "number";
-
-        let lb_endyear = document.createElement('label');
-        let input_endyear = document.createElement('input');
-        lb_endyear.htmlFor = `end-year-${count}`;
-        lb_endyear.textContent = "End year";
-        input_endyear.name = `end-year-${count}`;
-        input_endyear.type = "number";
-        input_endyear.placeholder = "Leave blank if current";
+            btnDelete.appendChild(img);
+            btnDelete.type = "button";
 
 
-        div_2.appendChild(lb_startyear);
-        div_2.appendChild(input_startyear);
-        divs_2.appendChild(div_2);
+            h_3.textContent = `Job ${++count}`;
+            jobs.value = count;
 
-        div_3.appendChild(lb_endyear);
-        div_3.appendChild(input_endyear);
-        divs_2.appendChild(div_3);
+            let divs_1 = document.createElement('div');
+            divs_1.classList.add('fields');
+            let div_1 = document.createElement('div');
+            div_1.classList.add('field');
 
-        // Description
+            let lb_company = document.createElement('label');
+            let input_company = document.createElement('input');
+            lb_company.htmlFor = `company-${count}`;
+            lb_company.textContent = "Company";
+            input_company.classList.add('company');
+            input_company.name = `company-${count}`;
+            input_company.type = "text";
 
-        let div_4 = document.createElement('div');
-        div_4.classList.add('field');
+            divs_1.appendChild(div_1);
+            div_1.appendChild(lb_company);
+            div_1.appendChild(input_company);
 
-        let lb_description = document.createElement('label');
-        lb_description.htmlFor = `description-${count}`;
-        let textarea_description = document.createElement('textarea');
-        textarea_description.name = `description-${count}`;
+            // Start year and End year
+            let divs_2 = document.createElement('div');
+            divs_2.classList.add('fields');
+            let div_2 = document.createElement('div');
+            div_2.classList.add('field');
+            let div_3 = document.createElement('div');
+            div_3.classList.add('field');
 
-        div_4.appendChild(lb_description);
-        div_4.appendChild(textarea_description)
+            let lb_startyear = document.createElement('label');
+            let input_startyear = document.createElement('input');
+            lb_startyear.htmlFor = `start-year-${count}`;
+            lb_startyear.textContent = "Start year";
+            input_startyear.name = `start-year-${count}`;
+            input_startyear.classList.add('start-y');
+            input_startyear.type = "number";
 
-        sub_form.appendChild(h_3);
-        sub_form.appendChild(divs_1);
-        sub_form.appendChild(divs_2);
-        sub_form.appendChild(div_4);
+            let lb_endyear = document.createElement('label');
+            let input_endyear = document.createElement('input');
+            lb_endyear.htmlFor = `end-year-${count}`;
+            lb_endyear.textContent = "End year";
+            input_endyear.name = `end-year-${count}`;
+            input_endyear.classList.add('end-y');
+            input_endyear.type = "number";
+            input_endyear.placeholder = "Leave blank if current";
+
+            div_2.appendChild(lb_startyear);
+            div_2.appendChild(input_startyear);
+            divs_2.appendChild(div_2);
+
+            div_3.appendChild(lb_endyear);
+            div_3.appendChild(input_endyear);
+            divs_2.appendChild(div_3);
+
+            // Description
+            let div_4 = document.createElement('div');
+            div_4.classList.add('field');
+
+            let lb_description = document.createElement('label');
+            lb_description.htmlFor = `description-${count}`;
+            let textarea_description = document.createElement('textarea');
+            textarea_description.addEventListener('click', function() {
+                this.setSelectionRange(0, 0);
+            }, false);
+            textarea_description.classList.add('descri');
+            textarea_description.name = `description-${count}`;
+
+            div_4.appendChild(lb_description);
+            div_4.appendChild(textarea_description)
+
+            let sub_form = document.createElement('div');
+            sub_form.classList.add('sub-form');
+
+
+            sub_form.appendChild(h_3);
+            sub_form.appendChild(btnDelete);
+            sub_form.appendChild(divs_1);
+            sub_form.appendChild(divs_2);
+            sub_form.appendChild(div_4);
+
+            btnDelete.addEventListener('click', function() {
+                sub_form.remove();
+                updateJobs();
+            }, false);
+
+            containerJobs.appendChild(sub_form);
+        } else {
+            alert('Só pode adicionar 3 experiencia de trabalho');
+        }
 
     }, false);
 
+    // Actualiza o Subformulario
+    function updateJobs() {
+        let h_3 = document.querySelectorAll('.sub-form h3');
+        let company = document.querySelectorAll('.sub-form .company');
+        let start_y = document.querySelectorAll('.sub-form .start-y');
+        let end_y = document.querySelectorAll('.sub-form .end-y');
+        let descri = document.querySelectorAll('.sub-form .descri');
+
+        count = h_3.length;
+        jobs.value = count;
+
+
+        for (let i = 0; i < h_3.length; i++) {
+            h_3[i].textContent = `Job ${i+1}`;
+            company[i].name = `company-${i+1}`;
+            start_y[i].name = `start-year-${i+1}`;
+            end_y[i].name = `end-year-${i+1}`;
+            descri[i].name = `description-${i+1}`;
+        }
+
+        if (h_3.length == 1) {
+            let btndesabled = document.querySelector('.sub-form button');
+            btndesabled.style.display = "none";
+            console.log(count);
+        }
+    }
+
+    // Remove subformulario
+    // function removeJobs(pos){
+    //     containerJobs.children[1].remove();
+    //     count--;
+
+    //     if(count==1) btndelete.style.display = "none";  
+    //     updateJobs();
+    // }
+
+
+    const email = document.getElementById('email');
+    const mobile = document.getElementById('phone');
+    let terms = document.getElementById('terms');
 
     const form_app = document.getElementById('form-app');
     form_app.addEventListener('submit', async function(event) {
         event.preventDefault();
+
+
+        let y = checkEmail(email);
+        let x = checkmobile(mobile);
+        let z = checkTerms(terms);
+
         let dados = Object.fromEntries(new FormData(form_app));
 
-        console.log(dados);
-        const resposta = fetch("http://localhost:8000/candidatura", {
-                method: "POST",
 
-                headers: {
-                    "Content-type": "application/json",
-                    "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
-                },
-                body: JSON.stringify(dados)
-            }).then(response => response.text())
-            .then(data => {
-                console.log("Resposta: ", data);
+        if (y && x && z) {
+            const resposta = fetch("http://localhost:8000/candidatura", {
+                    method: "POST",
 
-            }).catch(err => console.log("Errs:", err));
+                    headers: {
+                        "Content-type": "application/json",
+                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+                    },
+                    body: JSON.stringify(dados)
+                })
+                .then(data => {
+                    if (data.status == 200) {
+                        emptyFields();
+                        fecha(1);
+                    } else {
+                        console.log('Resposta: ', data.status);
+                    }
+
+                }).catch(err => console.log("Errs:", err));
+        }
 
     }, false);
 </script>
