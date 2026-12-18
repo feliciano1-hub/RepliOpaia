@@ -27,7 +27,7 @@ class JobMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Job Mail',
+            subject: 'CANDIDATURA',
         );
     }
 
