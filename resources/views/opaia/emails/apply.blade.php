@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    <h2>Nova Candidatura</h2>
+    <h2>Candidato</h2>
 
     <p><strong>Nome:</strong> {{ $dados['first-name'] }} {{$dados['last-name']}}</p>
     <p><strong>Idade:</strong> {{ 2026 - $dados['year-birth'] }}</p>
@@ -35,14 +35,14 @@
 
 
     @if(intval($dados['jobs'])>0)
-       <h2>Experiencia de Trabalho</h2>
-        @for ($i =1 ; $i<=intval($dados['jobs']); $i++)
-            <p><strong>Empresa:</strong> {{ $dados['company-'.$i] }}</p>
-            <p><strong>Início:</strong> {{ $dados['start-year-'.$i] }}</p>
-            <p><strong>Fim:</strong> {{ $dados['end-year-'.$i] }}</p>
-            <p style="width: 500px"><strong>Descrição:</strong> {{ $dados['description-'.$i] }}</p>
+    <h2>Experiencia de Trabalho</h2>
+    @for ($i =1 ; $i<=intval($dados['jobs']); $i++)
+        <p><strong>Empresa:</strong> {{ $dados['company-'.$i] }}</p>
+        <p><strong>Início:</strong> {{ $dados['start-year-'.$i] }}</p>
+        <p><strong>Fim:</strong> {{ $dados['end-year-'.$i] }}</p>
+        <p style="width: 500px"><strong>Descrição:</strong> {{ $dados['description-'.$i] }}</p>
         @endfor
-    @endif
+        @endif
 
 </body>
 

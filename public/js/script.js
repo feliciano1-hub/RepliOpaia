@@ -170,9 +170,8 @@ function fecha(p) {
         modal.style.visibility = 'hidden';
         body.classList.remove('open-modal');
         
-        if(jobbox.checked){
+        if(!wk){
             addBox();
-            jobbox.checked = false;
         }else{
             addBox();
             addBox();
@@ -200,13 +199,16 @@ function emptyFields(){
     let resi = document.getElementById('resi');
     let degree = document.getElementById('degree');
     let  license = document.getElementById('licensebox');
-    let ystart = document.getElementById('ystart');
-    let yend = document.getElementById('yend');
-    let descri = document.getElementById('descri');
+
+    // Subform 
+    let input_subform = document.querySelectorAll('.sub-form input');
+    let textarea_subform = document.querySelector('.sub-form textarea');
+
+
 
     firstName.value = lastName.value = birth.value = nt.value = resi.value = degree.value = "";
-    ystart.value = yend.value = company.value = email.value = mobile.value = "";
-    descri.value = null;
+    input_subform[0].value = input_subform[1].value = input_subform[2].value = email.value = mobile.value = "";
+    textarea_subform.value = null;
 
     // CheckBox
     license.checked = jobbox.checked = terms.checked = false ;

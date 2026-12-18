@@ -214,24 +214,24 @@
             <div id="container-jobs">
                 <div class="sub-form" id="sub-form">
                     <h3>Job 1</h3>
-                    <button type="button" id="btn-delete"><img src="">De</button>
+                    <button type="button" id="btn-delete"><img src="{{asset('img/icon/icons8-trash.svg')}}" width="20"></button>
 
                     <div class="fields">
                         <div class="field">
                             <label for="company-1">Company</label>
-                            <input type="text" name="company-1" required id="company-1">
+                            <input type="text" name="company-1" required id="company-1" class="company">
                         </div>
                     </div>
 
                     <div class="fields">
                         <div class="field">
                             <label for="start-year-1">Start year</label>
-                            <input type="number" name="start-year-1" id="ystart">
+                            <input type="number" name="start-year-1" id="ystart" class="start-y">
                         </div>
 
                         <div class="field">
                             <label for="end-year-1">End year</label>
-                            <input type="number" name="end-year-1" placeholder="Leave blank if current" id="yend">
+                            <input type="number" name="end-year-1" placeholder="Leave blank if current" id="yend" class="end-y">
                         </div>
 
 
@@ -276,8 +276,8 @@
     let wk = true;
 
     jobbox.addEventListener('click', addBox);
-    descri.addEventListener('click', function(){
-        this.setSelectionRange(0,0);
+    descri.addEventListener('click', function() {
+        this.setSelectionRange(0, 0);
     });
 
 
@@ -306,11 +306,11 @@
     }
 
     btn_add.addEventListener('click', function() {
-        if(count<2) {
+        if (count < 2) {
             let subPrincipal = document.querySelector('.sub-form');
             let btndel = document.querySelector('.sub-form button');
             btndel.style.display = "block";
-            btndel.addEventListener('click', function(){
+            btndel.addEventListener('click', function() {
                 subPrincipal.remove();
                 updateJobs();
             }, false);
@@ -321,11 +321,13 @@
             let btnDelete = document.createElement('button');
             let img = document.createElement('img');
 
+            img.src = "/img/icon/icons8-trash.svg";
+            img.width = "20";
+
             btnDelete.appendChild(img);
             btnDelete.type = "button";
 
 
-            btnDelete.innerText = "De";
             h_3.textContent = `Job ${++count}`;
             jobs.value = count;
 
@@ -338,6 +340,7 @@
             let input_company = document.createElement('input');
             lb_company.htmlFor = `company-${count}`;
             lb_company.textContent = "Company";
+            input_company.classList.add('company');
             input_company.name = `company-${count}`;
             input_company.type = "text";
 
@@ -358,6 +361,7 @@
             lb_startyear.htmlFor = `start-year-${count}`;
             lb_startyear.textContent = "Start year";
             input_startyear.name = `start-year-${count}`;
+            input_startyear.classList.add('start-y');
             input_startyear.type = "number";
 
             let lb_endyear = document.createElement('label');
@@ -365,6 +369,7 @@
             lb_endyear.htmlFor = `end-year-${count}`;
             lb_endyear.textContent = "End year";
             input_endyear.name = `end-year-${count}`;
+            input_endyear.classList.add('end-y');
             input_endyear.type = "number";
             input_endyear.placeholder = "Leave blank if current";
 
@@ -383,8 +388,8 @@
             let lb_description = document.createElement('label');
             lb_description.htmlFor = `description-${count}`;
             let textarea_description = document.createElement('textarea');
-            textarea_description.addEventListener('click', function(){
-                this.setSelectionRange(0,0);
+            textarea_description.addEventListener('click', function() {
+                this.setSelectionRange(0, 0);
             }, false);
             textarea_description.classList.add('descri');
             textarea_description.name = `description-${count}`;
@@ -399,10 +404,10 @@
             sub_form.appendChild(h_3);
             sub_form.appendChild(btnDelete);
             sub_form.appendChild(divs_1);
-            sub_form.appendChild(divs_2); 
+            sub_form.appendChild(divs_2);
             sub_form.appendChild(div_4);
 
-            btnDelete.addEventListener('click', function(){
+            btnDelete.addEventListener('click', function() {
                 sub_form.remove();
                 updateJobs();
             }, false);
@@ -411,35 +416,44 @@
         } else {
             alert('Só pode adicionar 3 experiencia de trabalho');
         }
-       
+
     }, false);
 
     // Actualiza o Subformulario
-function updateJobs(){
-    let h_3 = document.querySelectorAll('.sub-form h3');
-     count = h_3.length;
-     jobs.value = count;
+    function updateJobs() {
+        let h_3 = document.querySelectorAll('.sub-form h3');
+        let company = document.querySelectorAll('.sub-form .company');
+        let start_y = document.querySelectorAll('.sub-form .start-y');
+        let end_y = document.querySelectorAll('.sub-form .end-y');
+        let descri = document.querySelectorAll('.sub-form .descri');
+
+        count = h_3.length;
+        jobs.value = count;
 
 
-    for(let i = 0; i<h_3.length; i++){
-       h_3[i].textContent = `Job ${i+1}`;
+        for (let i = 0; i < h_3.length; i++) {
+            h_3[i].textContent = `Job ${i+1}`;
+            company[i].name = `company-${i+1}`;
+            start_y[i].name = `start-year-${i+1}`;
+            end_y[i].name = `end-year-${i+1}`;
+            descri[i].name = `description-${i+1}`;
+        }
+
+        if (h_3.length == 1) {
+            let btndesabled = document.querySelector('.sub-form button');
+            btndesabled.style.display = "none";
+            console.log(count);
+        }
     }
-
-    if(h_3.length==1){
-        let btndesabled = document.querySelector('.sub-form button');
-        btndesabled.style.display = "none";
-        console.log(count);
-    }
-}
 
     // Remove subformulario
-// function removeJobs(pos){
-//     containerJobs.children[1].remove();
-//     count--;
+    // function removeJobs(pos){
+    //     containerJobs.children[1].remove();
+    //     count--;
 
-//     if(count==1) btndelete.style.display = "none";  
-//     updateJobs();
-// }
+    //     if(count==1) btndelete.style.display = "none";  
+    //     updateJobs();
+    // }
 
 
     const email = document.getElementById('email');

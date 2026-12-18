@@ -1062,7 +1062,7 @@ footer a:hover {
     background: rgba(0, 0, 0, 0.603);
     align-content: center;
     justify-items: center;
-    visibility: visible;
+    visibility: hidden;
 }
 
 .job-modal {
@@ -1153,7 +1153,7 @@ footer a:hover {
 
 
 .form-modal {
-    display: flex;
+    display: none;
     padding-right: 3px;
 }
 
@@ -1197,7 +1197,7 @@ footer a:hover {
 
 .form-modal form::-webkit-scrollbar-button:vertical:decrement {
     background: linear-gradient(225deg, transparent 50%, #ff7518 50%) 100% 0 / 50% 100% no-repeat,
-                linear-gradient(135deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat;
+                linear-gradient(135deg, transparent 50%, #ff7518 50%) 0 0 / 50% 100% no-repeat; 
 }
 
 .form-modal .icon-close {
@@ -1366,7 +1366,7 @@ footer a:hover {
 }
 
 .sub-form h3 {
-    color: gray;
+    color: #808080;
     margin-bottom: 10px;
     font-size: small;
 }
@@ -1375,6 +1375,8 @@ footer a:hover {
     position: absolute;
     right: 15px;
     top: 15px;
+    background: none;
+    border: none;
 }
 
 #btn-delete {
